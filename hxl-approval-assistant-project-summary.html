@@ -1,0 +1,317 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HXL Approval Assistant — Project Summary</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #ffffff;
+    color: #1f2328;
+    padding: 32px 16px;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { color: #57606a; font-size: 0.9rem; margin-bottom: 32px; }
+
+  h2 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #57606a;
+    margin: 28px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  /* Architecture box */
+  .arch {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.82rem;
+    color: #1f2328;
+    margin-bottom: 8px;
+  }
+  .arch-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+    flex-wrap: wrap;
+  }
+  .arch-box {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+  .arch-box.sf   { border-left: 3px solid #0070d2; }
+  .arch-box.lwc  { border-left: 3px solid #4bca81; }
+  .arch-box.apex { border-left: 3px solid #7c5cd8; }
+  .arch-box.slack{ border-left: 3px solid #611f69; }
+  .arch-box.next { border-left: 3px solid #ff9a3c; opacity: 0.7; }
+  .arrow { color: #57606a; font-size: 1rem; }
+
+  /* Phase cards */
+  .phase {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .phase-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  .badge-done  { background: #d1fae5; color: #065f46; }
+  .badge-prog  { background: #fef3c7; color: #92400e; }
+  .badge-next  { background: #e0e7ff; color: #3730a3; }
+  .phase-title { font-weight: 600; font-size: 0.92rem; }
+  .phase-body  { padding: 12px 16px; }
+
+  /* Checklist */
+  .checklist { list-style: none; }
+  .checklist li {
+    padding: 3px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+  .check { flex-shrink: 0; margin-top: 2px; }
+  .done-icon  { color: #059669; }
+  .prog-icon  { color: #d97706; }
+  .next-icon  { color: #6366f1; }
+
+  /* File table */
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th {
+    text-align: left;
+    padding: 6px 10px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    font-weight: 600;
+    color: #57606a;
+  }
+  td { padding: 6px 10px; border: 1px solid #e5e7eb; }
+  tr:hover td { background: #f7f8fa; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.78rem;
+    background: #f0f0f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* Bug fixes */
+  .bugfix {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 0.83rem;
+  }
+  .bugfix strong { color: #c2410c; }
+
+  /* Next steps */
+  .step {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #3b82d4;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .step-num.orange { background: #f97316; }
+  .step-num.purple { background: #7c5cd8; }
+  .step-content strong { display: block; font-size: 0.88rem; }
+  .step-content span { color: #57606a; font-size: 0.8rem; }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 0.72rem;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>HXL Approval Assistant</h1>
+  <p class="subtitle">Salesforce + Slack Integration — Progress &amp; Roadmap  |  Org: gsingh@gmail.com  |  API v67.0</p>
+
+  
+  <h2>Architecture</h2>
+  <div class="arch">
+    <div class="arch-row">
+      <div class="arch-box sf">Approval_Request__c</div>
+      <span class="arrow">→</span>
+      <div class="arch-box apex">Trigger</div>
+      <span class="arrow">→</span>
+      <div class="arch-box apex">ApprovalNotificationService</div>
+      <span class="arrow">→</span>
+      <div class="arch-box slack">Slack Block Kit Message</div>
+    </div>
+    <div class="arch-row" style="margin-top:10px">
+      <div class="arch-box lwc">approvalDashboard LWC</div>
+      <span class="arrow">→</span>
+      <div class="arch-box apex">ApprovalDashboardController</div>
+      <span class="arrow">→</span>
+      <div class="arch-box sf">SOQL + DML</div>
+    </div>
+    <div class="arch-row" style="margin-top:10px;opacity:0.7">
+      <div class="arch-box slack">Slack Button Click</div>
+      <span class="arrow">→</span>
+      <div class="arch-box next">Middleware (Heroku/Azure)</div>
+      <span class="arrow">→</span>
+      <div class="arch-box apex">ApprovalActionController (REST)</div>
+      <span class="arrow">→</span>
+      <div class="arch-box sf">Record Updated</div>
+    </div>
+    <div style="font-size:0.75rem;color:#57606a;margin-top:8px">⬆ Last row = Phase 3 (planned)</div>
+  </div>
+
+  
+  <h2>Completed Work</h2>
+
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge badge-done">✅ Phase 1 — Done</span>
+      <span class="phase-title">Salesforce Data Model &amp; Dashboard</span>
+    </div>
+    <div class="phase-body">
+      <ul class="checklist">
+        <li><span class="check done-icon">✓</span> <span><strong>Approval_Request__c</strong> custom object with AutoNumber name (ARQ-0000)</span></li>
+        <li><span class="check done-icon">✓</span> <span>11 custom fields — Type, Status, Submitter, Approver, Leave fields (Type/Start/End/Days), Case fields (Number/Priority/Reference), Summary, Comments, Notification_Sent</span></li>
+        <li><span class="check done-icon">✓</span> <span><strong>Total_Leave_Days__c</strong> formula field: <code>Leave_End_Date__c - Leave_Start_Date__c</code></span></li>
+        <li><span class="check done-icon">✓</span> <span><strong>Page Layout</strong> — 4 sections: Request Details, Summary &amp; Comments, Leave Details, Case Details</span></li>
+        <li><span class="check done-icon">✓</span> <span><strong>Custom Tab</strong> — Approval Requests tab in Sales app</span></li>
+        <li><span class="check done-icon">✓</span> <span><strong>Lightning Record Page</strong> (FlexiPage) — Approval_Request_Record_Page deployed &amp; activated</span></li>
+        <li><span class="check done-icon">✓</span> <span><strong>approvalDashboard LWC</strong> — Summary badges (Total/Leave/Case/Overdue), two tabs (Leave/Case), inline Approve/Reject with modal + comments</span></li>
+        <li><span class="check done-icon">✓</span> <span><strong>ApprovalDashboardController</strong> — getPendingApprovals, getSummary, processAction (with approver security guard)</span></li>
+        <li><span class="check done-icon">✓</span> <span><strong>ApprovalRequestTrigger</strong> — fires on insert/update when Status = Pending</span></li>
+        <li><span class="check done-icon">✓</span> <span><strong>HXL_Approval_Assistant</strong> Permission Set deployed</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge badge-done">✅ Phase 2 — Done</span>
+      <span class="phase-title">Slack Notification</span>
+    </div>
+    <div class="phase-body">
+      <ul class="checklist">
+        <li><span class="check done-icon">✓</span> <span><strong>Named Credential</strong> — Slack_Approval_Webhook pointing to hooks.slack.com</span></li>
+        <li><span class="check done-icon">✓</span> <span><strong>ApprovalNotificationService</strong> — <code>@future(callout=true)</code>, builds Slack Block Kit JSON using <code>JSON.serialize()</code> (safe escaping)</span></li>
+        <li><span class="check done-icon">✓</span> <span>Rich card: Header, Type/Status/Submitter/Approver fields, Leave or Case details section, Summary, "View in Salesforce" deep link</span></li>
+        <li><span class="check done-icon">✓</span> <span><strong>ApprovalActionController</strong> — <code>@RestResource POST /approvals/action</code> ready to receive approve/reject from Slack</span></li>
+        <li><span class="check done-icon">✓</span> <span>Webhook tested — HTTP 200 confirmed, message delivered to Slack workspace</span></li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <h2>Key Bugs Fixed Along the Way</h2>
+
+  <div class="bugfix">
+    <strong>TDZ Crash (Root cause of dashboard error)</strong> — <code>ROW_ACTIONS</code> const was declared after <code>COLUMNS_LEAVE</code> and <code>COLUMNS_CASE</code> which referenced it. JS <code>const</code> temporal dead zone caused module to crash at load time. Manifested as minified <code>'ee' before initialization</code> Aura error.
+  </div>
+  <div class="bugfix">
+    <strong>Slack JSON escaping</strong> — Original service used string concatenation for Block Kit JSON causing malformed payloads. Replaced with <code>JSON.serialize(Map)</code> for safe, correct escaping.
+  </div>
+  <div class="bugfix">
+    <strong>PermissionSet required field error</strong> — Salesforce blocks <code>editable:true</code> on restricted picklists. Removed all fieldPermissions from PermissionSet (object-level access is sufficient).
+  </div>
+  <div class="bugfix">
+    <strong>Lookup relationshipName</strong> — Named <code>Submitter__r</code> / <code>Approver__r</code> in metadata which is invalid (can't end in __r). Fixed to <code>Submitter</code> / <code>Approver</code>.
+  </div>
+
+  
+  <h2>Key Files</h2>
+  <table>
+    <tr><th>File</th><th>Type</th><th>Purpose</th></tr>
+    <tr><td><code>approvalDashboard.js/html/css</code></td><td>LWC</td><td>Main dashboard UI</td></tr>
+    <tr><td><code>ApprovalDashboardController.cls</code></td><td>Apex</td><td>Wire data + processAction</td></tr>
+    <tr><td><code>ApprovalActionController.cls</code></td><td>Apex REST</td><td>POST /approvals/action endpoint</td></tr>
+    <tr><td><code>ApprovalNotificationService.cls</code></td><td>Apex</td><td>Slack Block Kit sender</td></tr>
+    <tr><td><code>ApprovalRequestTrigger.trigger</code></td><td>Trigger</td><td>Fires notification on Pending</td></tr>
+    <tr><td><code>Slack_Approval_Webhook.namedCredential</code></td><td>Named Credential</td><td>Secure webhook URL</td></tr>
+    <tr><td><code>Approval_Request_Record_Page.flexipage</code></td><td>FlexiPage</td><td>Lightning Record Page</td></tr>
+    <tr><td><code>Approval_Request__c</code> + 12 fields</td><td>Object</td><td>Core data model</td></tr>
+  </table>
+
+  
+  <h2>What's Next — Phase 3: Slack Interactivity</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <strong>Create Slack App (with Interactivity enabled)</strong>
+      <span>api.slack.com/apps → Enable Interactivity → set Request URL to middleware endpoint. Add Approve/Reject buttons to Block Kit message.</span>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num orange">2</div>
+    <div class="step-content">
+      <strong>Middleware — Heroku / Azure Function</strong>
+      <span>Receives Slack button payload → extracts requestId + action → calls Salesforce REST API (ApprovalActionController) with Connected App OAuth token.</span>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num purple">3</div>
+    <div class="step-content">
+      <strong>Salesforce Connected App</strong>
+      <span>OAuth2 Client Credentials flow so middleware can call SF REST API without a user session. Already have the endpoint ready.</span>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num" style="background:#059669">4</div>
+    <div class="step-content">
+      <strong>Update Slack message after action</strong>
+      <span>Use Slack response_url to update the original card → show "✅ Approved by Gyanesh on 10 Oct" — closes the loop visually in Slack.</span>
+    </div>
+  </div>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>
